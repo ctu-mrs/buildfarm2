@@ -223,6 +223,21 @@ mrs_uav_status:
     enabled: false
     full_test_coverage: false
 
+mrs_errorgraph_viewer:
+  architecture: [amd64, arm64]
+  source: https://github.com/ctu-mrs/mrs_errorgraph_viewer
+  gitman: false
+  git_refs:
+    unstable: ros2
+    testing: ros2_release_candidate
+    stable: ros2_release
+  generate_apt_package: true
+  generate_docker_image: false
+  nix: true
+  ros_test:
+    enabled: false
+    full_test_coverage: false
+
 mrs_uav_system:
   architecture: [amd64, arm64]
   source: https://github.com/ctu-mrs/mrs_uav_system
