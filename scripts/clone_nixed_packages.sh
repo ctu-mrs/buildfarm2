@@ -15,6 +15,9 @@ REPO_PATH=${MY_PATH}/..
 
 LIST=$1
 VARIANT=$2
+# optional: where to clone the packages (default /tmp/workspace).
+# Use a separate directory per variant: existing clones are not re-cloned.
+WORKSPACE=${3:-/tmp/workspace}
 
 ## | ----------------------------  ---------------------------- |
 
@@ -23,8 +26,6 @@ YAML_FILE=$REPO_PATH/$LIST.yaml
 ARCH=$(dpkg-architecture -qDEB_HOST_ARCH)
 
 REPOS=$($REPO_PATH/scripts/helpers/parse_yaml.py $YAML_FILE $ARCH)
-
-WORKSPACE=/tmp/workspace
 
 # if [ -e $WORKSPACE ]; then
 #   rm -rf $WORKSPACE
