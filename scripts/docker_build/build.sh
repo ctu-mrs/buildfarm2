@@ -10,6 +10,7 @@ MY_PATH=`dirname "$0"`
 MY_PATH=`( cd "$MY_PATH" && pwd )`
 
 REPO_PATH=$MY_PATH/../..
+source $REPO_PATH/ci_scripts/helpers/retry.sh
 
 ## | -------------------------- args -------------------------- |
 
@@ -143,7 +144,7 @@ if ! $RUN_LOCALLY; then
 
   echo "$0: logging in to docker registry"
 
-  docker login --username klaxalk --password $DOCKERHUB
+  retry 4 docker login --username klaxalk --password $DOCKERHUB
 
 fi
 

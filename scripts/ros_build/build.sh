@@ -10,6 +10,7 @@ MY_PATH=`dirname "$0"`
 MY_PATH=`( cd "$MY_PATH" && pwd )`
 
 REPO_PATH=$MY_PATH/../..
+source $REPO_PATH/ci_scripts/helpers/retry.sh
 
 ## | -------------------------- args -------------------------- |
 
@@ -80,7 +81,8 @@ fi
 echo "$0: evaluating fast skip logic"
 
 # Add the PPA to the runner to use apt-cache policy natively
-curl -s --compressed --retry 4 --retry-all-errors https://ctu-mrs.github.io/ppa2-${VARIANT}/add_sources_ppa.sh | bash
+# retried as a whole: apt-get update can fail with "File has unexpected size or mirror sync in progress?" while the PPA is being updated
+retry 3 bash -c "curl -s --compressed --retry 4 --retry-all-errors https://ctu-mrs.github.io/ppa2-${VARIANT}/add_sources_ppa.sh | bash"
 
 BUILD_ORDER=$($REPO_PATH/ci_scripts/helpers/get_package_build_order.py /tmp/repository)
 
@@ -178,7 +180,7 @@ if ! $RUN_LOCALLY; then
 
   echo "$0: logging in to docker registry"
 
-  echo $PUSH_TOKEN | docker login ghcr.io -u ctumrsbot --password-stdin
+  retry 4 bash -c 'echo "$PUSH_TOKEN" | docker login ghcr.io -u ctumrsbot --password-stdin'
 
 fi
 
@@ -190,7 +192,7 @@ echo "$0: loading cached builder docker image"
 
 if ! $RUN_LOCALLY; then
 
-  docker pull ghcr.io/ctu-mrs/buildfarm2:$DOCKER_IMAGE
+  retry 4 docker pull ghcr.io/ctu-mrs/buildfarm2:$DOCKER_IMAGE
   docker tag ghcr.io/ctu-mrs/buildfarm2:$DOCKER_IMAGE $DOCKER_IMAGE
 
 fi
