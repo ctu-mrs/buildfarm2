@@ -53,7 +53,7 @@ if ! $RUN_LOCALLY; then
 
   echo "$0: logging in to docker registry"
 
-  retry 4 bash -c 'echo "$PUSH_TOKEN" | docker login ghcr.io -u ctumrsbot --password-stdin'
+  retry 4 bash -c "echo $PUSH_TOKEN | docker login ghcr.io -u ctumrsbot --password-stdin"
 
 fi
 
