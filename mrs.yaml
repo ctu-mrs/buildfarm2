@@ -248,7 +248,8 @@ mrs_uav_system:
     stable: ros2_release
   generate_apt_package: true
   generate_docker_image: bake
-  nix: false
+  nix: true
+  nix_packages: [mrs_uav_system] # skip mrs_uav_system_full
   ros_test:
     enabled: false
     full_test_coverage: false
@@ -278,7 +279,7 @@ mrs_uav_modules:
     stable: ros2_release
   generate_apt_package: true
   generate_docker_image: false
-  nix: false
+  nix: true
   ros_test:
     enabled: false
     full_test_coverage: false
@@ -323,7 +324,7 @@ mrs_serial:
     stable: ros2_release
   generate_apt_package: true
   generate_docker_image: false
-  nix: false # compilation problem
+  nix: true
   ros_test:
     enabled: false
     full_test_coverage: false

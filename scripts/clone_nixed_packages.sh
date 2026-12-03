@@ -66,6 +66,9 @@ echo "$REPOS" | while IFS= read -r REPO; do
     git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH $PACKAGE >> /tmp/log.txt 2>&1
   fi
 
+  # keep only the packages listed in 'nix_packages' (if the entry has it)
+  $REPO_PATH/scripts/helpers/select_nix_packages.py $YAML_FILE $PACKAGE $WORKSPACE/$PACKAGE >> /tmp/log.txt 2>&1
+
 done
 
 echo "$0: Done cloning" >> /tmp/log.txt 2>&1
