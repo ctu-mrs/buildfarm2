@@ -301,7 +301,7 @@ mrs_uav_deployment:
 
 mrs_uav_flightforge_simulator:
   architecture: [amd64, arm64]
-  source: https://github.com/ctu-mrs/mrs_uav_unreal_simulation.git
+  source: https://github.com/ctu-mrs/mrs_uav_flightforge_simulator.git
   gitman: true
   git_refs:
     unstable: ros2
