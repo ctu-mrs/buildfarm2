@@ -10,7 +10,7 @@ on:
         default: ''
 
   schedule:
-    - cron:  '15 06 * * *'
+    - cron:  '15 05 * * *'
 
   # push:
   #   branches:
