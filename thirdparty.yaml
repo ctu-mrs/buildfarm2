@@ -85,8 +85,8 @@ mavros:
   nix: false
   git_refs:
     unstable: mrs_2.17.0
-    testing: mrs_2.14.0
-    stable: mrs_2.14.0
+    testing: mrs_2.17.0
+    stable: mrs_2.17.0
 
 # rclcpp:
 #   architecture: [amd64, arm64]
