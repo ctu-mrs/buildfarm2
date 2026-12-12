@@ -1,0 +1,268 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - MRS UAV System - Test coverage report - mrs_uav_flightforge_simulator/src/sensor_conversions.cpp - functions</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" target="_parent" title="Click to go to top-level">top level</a> - <a href="index.html" target="_parent" title="Click to go to directory mrs_uav_flightforge_simulator/src">mrs_uav_flightforge_simulator/src</a> - sensor_conversions.cpp<span style="font-size: 80%;"> (<a href="sensor_conversions.cpp.gcov.html" title="Click to go to source detail">source</a> / functions)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">MRS UAV System - Test coverage report</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">87.2&nbsp;%</td>
+            <td class="headerCovTableEntry">290</td>
+            <td class="headerCovTableEntry">253</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-12 11:43:03</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">87.0&nbsp;%</td>
+            <td class="headerCovTableEntry">23</td>
+            <td class="headerCovTableEntry">20</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <center>
+          <table cellpadding=1 cellspacing=1 border=0>
+            <tr><td><br></td></tr>
+            <tr>
+              <td class="tableHead">Function Name <span  title="Click to sort table by function name" class="tableHeadSort"><a href="sensor_conversions.cpp.func.html"><img src="../../updown.png" width=10 height=14 alt="Sort by function name" title="Click to sort table by function name" border=0></a></span></td>
+              
+              <td class="tableHead">Hit count <span  title="Click to sort table by function hit count" class="tableHeadSort"><img src="../../glass.png" width=10 height=14 alt="Sort by function hit count" title="Click to sort table by function hit count" border=0></span></td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L264">mrs_uav_flightforge_simulator::applyEventParams(mrs_uav_flightforge_simulator::EventParams const&amp;, flightforge::wire::EventCameraConfigT&amp;)</a></td>
+              
+              <td class="coverFnLo">0</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L298">mrs_uav_flightforge_simulator::toCameraParams(flightforge::wire::RgbCameraConfigT const&amp;, double)</a></td>
+              
+              <td class="coverFnLo">0</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L317">mrs_uav_flightforge_simulator::toFisheyeParams(flightforge::wire::FisheyeCameraConfigT const&amp;, double)</a></td>
+              
+              <td class="coverFnLo">0</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L225">mrs_uav_flightforge_simulator::applyCameraParams(mrs_uav_flightforge_simulator::CameraParams const&amp;, flightforge::wire::RgbCameraConfigT&amp;)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L239">mrs_uav_flightforge_simulator::applyFisheyeParams(mrs_uav_flightforge_simulator::FisheyeParams const&amp;, flightforge::wire::FisheyeCameraConfigT&amp;)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L249">mrs_uav_flightforge_simulator::applyStereoParams(mrs_uav_flightforge_simulator::StereoParams const&amp;, flightforge::wire::StereoCameraConfigT&amp;)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L93">mrs_uav_flightforge_simulator::toColorImage(cv::Mat const&amp;, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L551">mrs_uav_flightforge_simulator::toInstanceMap(std::vector&lt;flightforge::wire::InstanceSegEntryT, std::allocator&lt;flightforge::wire::InstanceSegEntryT&gt; &gt; const&amp;, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L332">mrs_uav_flightforge_simulator::toStereoParams(flightforge::wire::StereoCameraConfigT const&amp;, double)</a></td>
+              
+              <td class="coverFnHi">1</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L194">mrs_uav_flightforge_simulator::stereoEyes(mrs_uav_flightforge_simulator::Mount const&amp;, double)</a></td>
+              
+              <td class="coverFnHi">2</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L120">mrs_uav_flightforge_simulator::toDepthImage(std::vector&lt;unsigned short, std::allocator&lt;unsigned short&gt; &gt; const&amp;, int, int, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">2</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L104">mrs_uav_flightforge_simulator::toInstanceImage(cv::Mat const&amp;, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">2</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L156">mrs_uav_flightforge_simulator::findEye(std::vector&lt;flightforge::wire::CameraInfoT, std::allocator&lt;flightforge::wire::CameraInfoT&gt; &gt; const&amp;, flightforge::wire::Eye)</a></td>
+              
+              <td class="coverFnHi">3</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L206">mrs_uav_flightforge_simulator::rangefinderPose(mrs_uav_flightforge_simulator::Mount const&amp;)</a></td>
+              
+              <td class="coverFnHi">3</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L137">mrs_uav_flightforge_simulator::toCameraInfo(flightforge::wire::CameraInfoT const&amp;)</a></td>
+              
+              <td class="coverFnHi">3</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L511">mrs_uav_flightforge_simulator::toEventPacket(flightforge::CameraEvents const&amp;, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;)</a></td>
+              
+              <td class="coverFnHi">3</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L275">mrs_uav_flightforge_simulator::applyLidarParams(mrs_uav_flightforge_simulator::LidarParams const&amp;, flightforge::wire::LidarConfigT&amp;)</a></td>
+              
+              <td class="coverFnHi">4</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L354">mrs_uav_flightforge_simulator::toLidarParams(flightforge::wire::LidarConfigT const&amp;, mrs_uav_flightforge_simulator::DeviceParams const&amp;)</a></td>
+              
+              <td class="coverFnHi">5</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L417">mrs_uav_flightforge_simulator::beamDirection(mrs_uav_flightforge_simulator::LidarParams const&amp;, unsigned int, unsigned int)</a></td>
+              
+              <td class="coverFnHi">8</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L178">mrs_uav_flightforge_simulator::toMount(flightforge::wire::Pose const*)</a></td>
+              
+              <td class="coverFnHi">12</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L24">mrs_uav_flightforge_simulator::toBgr(flightforge::Image const&amp;, int, int)</a></td>
+              
+              <td class="coverFnHi">13</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L427">mrs_uav_flightforge_simulator::toLidarClouds(flightforge::LidarScan const&amp;, mrs_uav_flightforge_simulator::LidarParams const&amp;, std_msgs::msg::Header_&lt;std::allocator&lt;void&gt; &gt; const&amp;, std::mersenne_twister_engine&lt;unsigned long, 32ul, 624ul, 397ul, 31ul, 2567483615ul, 11ul, 4294967295ul, 7ul, 2636928640ul, 15ul, 4022730752ul, 18ul, 1812433253ul&gt;&amp;)</a></td>
+              
+              <td class="coverFnHi">14</td>
+              
+              
+              
+            </tr>
+            <tr>
+              <td class="coverFn"><a href="sensor_conversions.cpp.gcov.html#L174">mrs_uav_flightforge_simulator::toPose(mrs_uav_flightforge_simulator::Mount const&amp;)</a></td>
+              
+              <td class="coverFnHi">20</td>
+              
+              
+              
+            </tr>
+          </table>
+          <br>
+          </center>
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.1-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

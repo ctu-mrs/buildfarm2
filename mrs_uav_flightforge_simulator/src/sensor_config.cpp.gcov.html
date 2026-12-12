@@ -1,0 +1,605 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - MRS UAV System - Test coverage report - mrs_uav_flightforge_simulator/src/sensor_config.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../index.html" target="_parent" title="Click to go to top-level">top level</a> - <a href="index.html" target="_parent" title="Click to go to directory mrs_uav_flightforge_simulator/src">mrs_uav_flightforge_simulator/src</a> - sensor_config.cpp<span style="font-size: 80%;"> (source / <a href="sensor_config.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">MRS UAV System - Test coverage report</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">96</td>
+            <td class="headerCovTableEntry">96</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-12 11:43:03</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : #include &lt;mrs_uav_flightforge_simulator/sensor_config.h&gt;</span>
+<span id="L2"><span class="lineNum">       2</span>              : </span>
+<span id="L3"><span class="lineNum">       3</span>              : #include &lt;algorithm&gt;</span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &lt;map&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>              : #include &lt;stdexcept&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>              : </span>
+<span id="L7"><span class="lineNum">       7</span>              : #include &lt;yaml-cpp/yaml.h&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>              : </span>
+<span id="L9"><span class="lineNum">       9</span>              : namespace mrs_uav_flightforge_simulator</span>
+<span id="L10"><span class="lineNum">      10</span>              : {</span>
+<span id="L11"><span class="lineNum">      11</span>              : </span>
+<span id="L12"><span class="lineNum">      12</span>              : const std::vector&lt;std::string&gt; kSensorTypes = {&quot;rgb&quot;, &quot;rgb_segmented&quot;, &quot;depth&quot;, &quot;instance_seg&quot;, &quot;fisheye&quot;, &quot;stereo&quot;, &quot;event&quot;, &quot;lidar&quot;, &quot;rangefinder&quot;};</span>
+<span id="L13"><span class="lineNum">      13</span>              : </span>
+<span id="L14"><span class="lineNum">      14</span>              : namespace</span>
+<span id="L15"><span class="lineNum">      15</span>              : {</span>
+<span id="L16"><span class="lineNum">      16</span>              : </span>
+<span id="L17"><span class="lineNum">      17</span>              : /* class BlockLoader //{ */</span>
+<span id="L18"><span class="lineNum">      18</span>              : </span>
+<span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">          39 : class BlockLoader {</span></span>
+<span id="L20"><span class="lineNum">      20</span>              : </span>
+<span id="L21"><span class="lineNum">      21</span>              : public:</span>
+<span id="L22"><span class="lineNum">      22</span>              :   BlockLoader(mrs_lib::ParamLoader&amp; loader, const std::string&amp; type_path, const std::string&amp; instance, int index)</span>
+<span id="L23"><span class="lineNum">      23</span>              :       : loader_(loader), default_path_(type_path + &quot;default/&quot;), sensor_path_(type_path + instance + std::to_string(index) + &quot;/&quot;) {</span>
+<span id="L24"><span class="lineNum">      24</span>              :   }</span>
+<span id="L25"><span class="lineNum">      25</span>              : </span>
+<span id="L26"><span class="lineNum">      26</span>              :   template &lt;class T&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>              :   T get(const std::string&amp; key) {</span>
+<span id="L28"><span class="lineNum">      28</span>              : </span>
+<span id="L29"><span class="lineNum">      29</span>              :     T value;</span>
+<span id="L30"><span class="lineNum">      30</span>              : </span>
+<span id="L31"><span class="lineNum">      31</span>              :     loader_.loadParamReusable(default_path_ + key, value);</span>
+<span id="L32"><span class="lineNum">      32</span>              : </span>
+<span id="L33"><span class="lineNum">      33</span>              :     if (!loader_.loadedSuccessfully()) {</span>
+<span id="L34"><span class="lineNum">      34</span>              :       throw std::runtime_error(&quot;missing parameter &quot; + default_path_ + key);</span>
+<span id="L35"><span class="lineNum">      35</span>              :     }</span>
+<span id="L36"><span class="lineNum">      36</span>              : </span>
+<span id="L37"><span class="lineNum">      37</span>              :     loader_.loadParam(sensor_path_ + key, value, value);</span>
+<span id="L38"><span class="lineNum">      38</span>              : </span>
+<span id="L39"><span class="lineNum">      39</span>              :     return value;</span>
+<span id="L40"><span class="lineNum">      40</span>              :   }</span>
+<span id="L41"><span class="lineNum">      41</span>              : </span>
+<span id="L42"><span class="lineNum">      42</span>              :   double nonNegative(const std::string&amp; key) {</span>
+<span id="L43"><span class="lineNum">      43</span>              : </span>
+<span id="L44"><span class="lineNum">      44</span>              :     const double value = get&lt;double&gt;(key);</span>
+<span id="L45"><span class="lineNum">      45</span>              : </span>
+<span id="L46"><span class="lineNum">      46</span>              :     if (value &lt; 0) {</span>
+<span id="L47"><span class="lineNum">      47</span>              :       throw std::runtime_error(sensor_path_ + key + &quot; must not be negative, got &quot; + std::to_string(value));</span>
+<span id="L48"><span class="lineNum">      48</span>              :     }</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span>              :     return value;</span>
+<span id="L51"><span class="lineNum">      51</span>              :   }</span>
+<span id="L52"><span class="lineNum">      52</span>              : </span>
+<span id="L53"><span class="lineNum">      53</span>              :   double positive(const std::string&amp; key) {</span>
+<span id="L54"><span class="lineNum">      54</span>              : </span>
+<span id="L55"><span class="lineNum">      55</span>              :     const double value = get&lt;double&gt;(key);</span>
+<span id="L56"><span class="lineNum">      56</span>              : </span>
+<span id="L57"><span class="lineNum">      57</span>              :     if (value &lt;= 0) {</span>
+<span id="L58"><span class="lineNum">      58</span>              :       throw std::runtime_error(sensor_path_ + key + &quot; must be positive, got &quot; + std::to_string(value));</span>
+<span id="L59"><span class="lineNum">      59</span>              :     }</span>
+<span id="L60"><span class="lineNum">      60</span>              : </span>
+<span id="L61"><span class="lineNum">      61</span>              :     return value;</span>
+<span id="L62"><span class="lineNum">      62</span>              :   }</span>
+<span id="L63"><span class="lineNum">      63</span>              : </span>
+<span id="L64"><span class="lineNum">      64</span>              :   int positiveInt(const std::string&amp; key) {</span>
+<span id="L65"><span class="lineNum">      65</span>              : </span>
+<span id="L66"><span class="lineNum">      66</span>              :     const int value = get&lt;int&gt;(key);</span>
+<span id="L67"><span class="lineNum">      67</span>              : </span>
+<span id="L68"><span class="lineNum">      68</span>              :     if (value &lt;= 0) {</span>
+<span id="L69"><span class="lineNum">      69</span>              :       throw std::runtime_error(sensor_path_ + key + &quot; must be positive, got &quot; + std::to_string(value));</span>
+<span id="L70"><span class="lineNum">      70</span>              :     }</span>
+<span id="L71"><span class="lineNum">      71</span>              : </span>
+<span id="L72"><span class="lineNum">      72</span>              :     return value;</span>
+<span id="L73"><span class="lineNum">      73</span>              :   }</span>
+<span id="L74"><span class="lineNum">      74</span>              : </span>
+<span id="L75"><span class="lineNum">      75</span>              :   Mount mount() {</span>
+<span id="L76"><span class="lineNum">      76</span>              :     return Mount{get&lt;double&gt;(&quot;offset/x&quot;), get&lt;double&gt;(&quot;offset/y&quot;),     get&lt;double&gt;(&quot;offset/z&quot;),</span>
+<span id="L77"><span class="lineNum">      77</span>              :                  get&lt;double&gt;(&quot;rotation/roll&quot;), get&lt;double&gt;(&quot;rotation/pitch&quot;), get&lt;double&gt;(&quot;rotation/yaw&quot;)};</span>
+<span id="L78"><span class="lineNum">      78</span>              :   }</span>
+<span id="L79"><span class="lineNum">      79</span>              : </span>
+<span id="L80"><span class="lineNum">      80</span>              :   const std::string&amp; path() const {</span>
+<span id="L81"><span class="lineNum">      81</span>              :     return sensor_path_;</span>
+<span id="L82"><span class="lineNum">      82</span>              :   }</span>
+<span id="L83"><span class="lineNum">      83</span>              : </span>
+<span id="L84"><span class="lineNum">      84</span>              : private:</span>
+<span id="L85"><span class="lineNum">      85</span>              :   mrs_lib::ParamLoader&amp; loader_;</span>
+<span id="L86"><span class="lineNum">      86</span>              :   std::string           default_path_;</span>
+<span id="L87"><span class="lineNum">      87</span>              :   std::string           sensor_path_;</span>
+<span id="L88"><span class="lineNum">      88</span>              : };</span>
+<span id="L89"><span class="lineNum">      89</span>              : </span>
+<span id="L90"><span class="lineNum">      90</span>              : //}</span>
+<span id="L91"><span class="lineNum">      91</span>              : </span>
+<span id="L92"><span class="lineNum">      92</span>              : /* loadCamera() //{ */</span>
+<span id="L93"><span class="lineNum">      93</span>              : </span>
+<span id="L94"><span class="lineNum">      94</span>              : CameraParams loadCamera(BlockLoader&amp; b) {</span>
+<span id="L95"><span class="lineNum">      95</span>              : </span>
+<span id="L96"><span class="lineNum">      96</span>              :   CameraParams p;</span>
+<span id="L97"><span class="lineNum">      97</span>              : </span>
+<span id="L98"><span class="lineNum">      98</span>              :   p.rate                   = b.positive(&quot;rate&quot;);</span>
+<span id="L99"><span class="lineNum">      99</span>              :   p.width                  = b.positiveInt(&quot;width&quot;);</span>
+<span id="L100"><span class="lineNum">     100</span>              :   p.height                 = b.positiveInt(&quot;height&quot;);</span>
+<span id="L101"><span class="lineNum">     101</span>              :   p.fov                    = b.positive(&quot;fov&quot;);</span>
+<span id="L102"><span class="lineNum">     102</span>              :   p.mount                  = b.mount();</span>
+<span id="L103"><span class="lineNum">     103</span>              :   p.enable_hdr             = b.get&lt;bool&gt;(&quot;enable_hdr&quot;);</span>
+<span id="L104"><span class="lineNum">     104</span>              :   p.enable_temporal_aa     = b.get&lt;bool&gt;(&quot;enable_temporal_aa&quot;);</span>
+<span id="L105"><span class="lineNum">     105</span>              :   p.enable_raytracing      = b.get&lt;bool&gt;(&quot;enable_raytracing&quot;);</span>
+<span id="L106"><span class="lineNum">     106</span>              :   p.enable_motion_blur     = b.get&lt;bool&gt;(&quot;enable_motion_blur&quot;);</span>
+<span id="L107"><span class="lineNum">     107</span>              :   p.motion_blur_amount     = b.get&lt;double&gt;(&quot;motion_blur_amount&quot;);</span>
+<span id="L108"><span class="lineNum">     108</span>              :   p.motion_blur_distortion = b.get&lt;double&gt;(&quot;motion_blur_distortion&quot;);</span>
+<span id="L109"><span class="lineNum">     109</span>              : </span>
+<span id="L110"><span class="lineNum">     110</span>              :   return p;</span>
+<span id="L111"><span class="lineNum">     111</span>              : }</span>
+<span id="L112"><span class="lineNum">     112</span>              : </span>
+<span id="L113"><span class="lineNum">     113</span>              : //}</span>
+<span id="L114"><span class="lineNum">     114</span>              : </span>
+<span id="L115"><span class="lineNum">     115</span>              : /* loadFisheye() //{ */</span>
+<span id="L116"><span class="lineNum">     116</span>              : </span>
+<span id="L117"><span class="lineNum">     117</span>              : FisheyeParams loadFisheye(BlockLoader&amp; b) {</span>
+<span id="L118"><span class="lineNum">     118</span>              : </span>
+<span id="L119"><span class="lineNum">     119</span>              :   FisheyeParams p;</span>
+<span id="L120"><span class="lineNum">     120</span>              : </span>
+<span id="L121"><span class="lineNum">     121</span>              :   p.rate       = b.positive(&quot;rate&quot;);</span>
+<span id="L122"><span class="lineNum">     122</span>              :   p.width      = b.positiveInt(&quot;width&quot;);</span>
+<span id="L123"><span class="lineNum">     123</span>              :   p.height     = b.positiveInt(&quot;height&quot;);</span>
+<span id="L124"><span class="lineNum">     124</span>              :   p.fov        = b.positive(&quot;fov&quot;);</span>
+<span id="L125"><span class="lineNum">     125</span>              :   p.lens_model = b.get&lt;int&gt;(&quot;lens_model&quot;);</span>
+<span id="L126"><span class="lineNum">     126</span>              :   p.full_frame = b.get&lt;bool&gt;(&quot;full_frame&quot;);</span>
+<span id="L127"><span class="lineNum">     127</span>              :   p.mount      = b.mount();</span>
+<span id="L128"><span class="lineNum">     128</span>              : </span>
+<span id="L129"><span class="lineNum">     129</span>              :   return p;</span>
+<span id="L130"><span class="lineNum">     130</span>              : }</span>
+<span id="L131"><span class="lineNum">     131</span>              : </span>
+<span id="L132"><span class="lineNum">     132</span>              : //}</span>
+<span id="L133"><span class="lineNum">     133</span>              : </span>
+<span id="L134"><span class="lineNum">     134</span>              : /* loadStereo() //{ */</span>
+<span id="L135"><span class="lineNum">     135</span>              : </span>
+<span id="L136"><span class="lineNum">     136</span>              : StereoParams loadStereo(BlockLoader&amp; b) {</span>
+<span id="L137"><span class="lineNum">     137</span>              : </span>
+<span id="L138"><span class="lineNum">     138</span>              :   StereoParams p;</span>
+<span id="L139"><span class="lineNum">     139</span>              : </span>
+<span id="L140"><span class="lineNum">     140</span>              :   p.rate               = b.positive(&quot;rate&quot;);</span>
+<span id="L141"><span class="lineNum">     141</span>              :   p.width              = b.positiveInt(&quot;width&quot;);</span>
+<span id="L142"><span class="lineNum">     142</span>              :   p.height             = b.positiveInt(&quot;height&quot;);</span>
+<span id="L143"><span class="lineNum">     143</span>              :   p.fov                = b.positive(&quot;fov&quot;);</span>
+<span id="L144"><span class="lineNum">     144</span>              :   p.baseline           = b.positive(&quot;baseline&quot;);</span>
+<span id="L145"><span class="lineNum">     145</span>              :   p.mount              = b.mount();</span>
+<span id="L146"><span class="lineNum">     146</span>              :   p.enable_hdr         = b.get&lt;bool&gt;(&quot;enable_hdr&quot;);</span>
+<span id="L147"><span class="lineNum">     147</span>              :   p.enable_temporal_aa = b.get&lt;bool&gt;(&quot;enable_temporal_aa&quot;);</span>
+<span id="L148"><span class="lineNum">     148</span>              :   p.enable_raytracing  = b.get&lt;bool&gt;(&quot;enable_raytracing&quot;);</span>
+<span id="L149"><span class="lineNum">     149</span>              : </span>
+<span id="L150"><span class="lineNum">     150</span>              :   return p;</span>
+<span id="L151"><span class="lineNum">     151</span>              : }</span>
+<span id="L152"><span class="lineNum">     152</span>              : </span>
+<span id="L153"><span class="lineNum">     153</span>              : //}</span>
+<span id="L154"><span class="lineNum">     154</span>              : </span>
+<span id="L155"><span class="lineNum">     155</span>              : /* loadEvent() //{ */</span>
+<span id="L156"><span class="lineNum">     156</span>              : </span>
+<span id="L157"><span class="lineNum">     157</span>              : EventParams loadEvent(BlockLoader&amp; b) {</span>
+<span id="L158"><span class="lineNum">     158</span>              : </span>
+<span id="L159"><span class="lineNum">     159</span>              :   EventParams p;</span>
+<span id="L160"><span class="lineNum">     160</span>              : </span>
+<span id="L161"><span class="lineNum">     161</span>              :   p.rate                   = b.positive(&quot;rate&quot;);</span>
+<span id="L162"><span class="lineNum">     162</span>              :   p.width                  = b.positiveInt(&quot;width&quot;);</span>
+<span id="L163"><span class="lineNum">     163</span>              :   p.height                 = b.positiveInt(&quot;height&quot;);</span>
+<span id="L164"><span class="lineNum">     164</span>              :   p.fov                    = b.positive(&quot;fov&quot;);</span>
+<span id="L165"><span class="lineNum">     165</span>              :   p.contrast_threshold_pos = b.positive(&quot;contrast_threshold_pos&quot;);</span>
+<span id="L166"><span class="lineNum">     166</span>              :   p.contrast_threshold_neg = b.positive(&quot;contrast_threshold_neg&quot;);</span>
+<span id="L167"><span class="lineNum">     167</span>              :   p.max_events_per_frame   = b.positiveInt(&quot;max_events_per_frame&quot;);</span>
+<span id="L168"><span class="lineNum">     168</span>              :   p.mount                  = b.mount();</span>
+<span id="L169"><span class="lineNum">     169</span>              : </span>
+<span id="L170"><span class="lineNum">     170</span>              :   return p;</span>
+<span id="L171"><span class="lineNum">     171</span>              : }</span>
+<span id="L172"><span class="lineNum">     172</span>              : </span>
+<span id="L173"><span class="lineNum">     173</span>              : //}</span>
+<span id="L174"><span class="lineNum">     174</span>              : </span>
+<span id="L175"><span class="lineNum">     175</span>              : /* loadLidar() //{ */</span>
+<span id="L176"><span class="lineNum">     176</span>              : </span>
+<span id="L177"><span class="lineNum">     177</span>              : LidarParams loadLidar(BlockLoader&amp; b) {</span>
+<span id="L178"><span class="lineNum">     178</span>              : </span>
+<span id="L179"><span class="lineNum">     179</span>              :   LidarParams p;</span>
+<span id="L180"><span class="lineNum">     180</span>              : </span>
+<span id="L181"><span class="lineNum">     181</span>              :   p.rate                 = b.positive(&quot;rate&quot;);</span>
+<span id="L182"><span class="lineNum">     182</span>              :   p.livox                = b.get&lt;bool&gt;(&quot;livox&quot;);</span>
+<span id="L183"><span class="lineNum">     183</span>              :   p.livox_sensor         = b.get&lt;std::string&gt;(&quot;livox_sensor&quot;);</span>
+<span id="L184"><span class="lineNum">     184</span>              :   p.backend              = b.get&lt;std::string&gt;(&quot;backend&quot;);</span>
+<span id="L185"><span class="lineNum">     185</span>              :   if (p.backend != &quot;auto&quot; &amp;&amp; p.backend != &quot;cpu&quot; &amp;&amp; p.backend != &quot;gpu&quot;) {</span>
+<span id="L186"><span class="lineNum">     186</span>              :     throw std::runtime_error(b.path() + &quot;backend must be auto, cpu or gpu, got &quot; + p.backend);</span>
+<span id="L187"><span class="lineNum">     187</span>              :   }</span>
+<span id="L188"><span class="lineNum">     188</span>              :   p.intensity            = b.get&lt;bool&gt;(&quot;intensity&quot;);</span>
+<span id="L189"><span class="lineNum">     189</span>              :   p.labels               = b.get&lt;bool&gt;(&quot;labels&quot;);</span>
+<span id="L190"><span class="lineNum">     190</span>              :   p.publish_free         = b.get&lt;bool&gt;(&quot;publish_free&quot;);</span>
+<span id="L191"><span class="lineNum">     191</span>              :   p.horizontal_rays      = b.positiveInt(&quot;horizontal_rays&quot;);</span>
+<span id="L192"><span class="lineNum">     192</span>              :   p.vertical_rays        = b.positiveInt(&quot;vertical_rays&quot;);</span>
+<span id="L193"><span class="lineNum">     193</span>              :   p.horizontal_fov_left  = b.get&lt;double&gt;(&quot;horizontal_fov_left&quot;);</span>
+<span id="L194"><span class="lineNum">     194</span>              :   p.horizontal_fov_right = b.get&lt;double&gt;(&quot;horizontal_fov_right&quot;);</span>
+<span id="L195"><span class="lineNum">     195</span>              :   p.vertical_fov_up      = b.get&lt;double&gt;(&quot;vertical_fov_up&quot;);</span>
+<span id="L196"><span class="lineNum">     196</span>              :   p.vertical_fov_down    = b.get&lt;double&gt;(&quot;vertical_fov_down&quot;);</span>
+<span id="L197"><span class="lineNum">     197</span>              :   p.beam_length          = b.positive(&quot;beam_length&quot;);</span>
+<span id="L198"><span class="lineNum">     198</span>              :   p.mount                = b.mount();</span>
+<span id="L199"><span class="lineNum">     199</span>              :   p.noise.enabled        = b.get&lt;bool&gt;(&quot;noise/enabled&quot;);</span>
+<span id="L200"><span class="lineNum">     200</span>              :   p.noise.std_at_1m      = b.get&lt;double&gt;(&quot;noise/std_at_1m&quot;);</span>
+<span id="L201"><span class="lineNum">     201</span>              :   p.noise.std_slope      = b.get&lt;double&gt;(&quot;noise/std_slope&quot;);</span>
+<span id="L202"><span class="lineNum">     202</span>              : </span>
+<span id="L203"><span class="lineNum">     203</span>              :   return p;</span>
+<span id="L204"><span class="lineNum">     204</span>              : }</span>
+<span id="L205"><span class="lineNum">     205</span>              : </span>
+<span id="L206"><span class="lineNum">     206</span>              : //}</span>
+<span id="L207"><span class="lineNum">     207</span>              : </span>
+<span id="L208"><span class="lineNum">     208</span>              : /* loadRangefinder() //{ */</span>
+<span id="L209"><span class="lineNum">     209</span>              : </span>
+<span id="L210"><span class="lineNum">     210</span>              : RangefinderParams loadRangefinder(BlockLoader&amp; b) {</span>
+<span id="L211"><span class="lineNum">     211</span>              :   return RangefinderParams{b.positive(&quot;rate&quot;), b.mount()};</span>
+<span id="L212"><span class="lineNum">     212</span>              : }</span>
+<span id="L213"><span class="lineNum">     213</span>              : </span>
+<span id="L214"><span class="lineNum">     214</span>              : //}</span>
+<span id="L215"><span class="lineNum">     215</span>              : </span>
+<span id="L216"><span class="lineNum">     216</span>              : /* loadDevice() //{ */</span>
+<span id="L217"><span class="lineNum">     217</span>              : </span>
+<span id="L218"><span class="lineNum">     218</span>              : DeviceParams loadDevice(BlockLoader&amp; b) {</span>
+<span id="L219"><span class="lineNum">     219</span>              : </span>
+<span id="L220"><span class="lineNum">     220</span>              :   DeviceParams p;</span>
+<span id="L221"><span class="lineNum">     221</span>              : </span>
+<span id="L222"><span class="lineNum">     222</span>              :   p.type = b.get&lt;std::string&gt;(&quot;type&quot;);</span>
+<span id="L223"><span class="lineNum">     223</span>              : </span>
+<span id="L224"><span class="lineNum">     224</span>              :   if (p.type.empty()) {</span>
+<span id="L225"><span class="lineNum">     225</span>              :     throw std::runtime_error(b.path() + &quot;type must name a device&quot;);</span>
+<span id="L226"><span class="lineNum">     226</span>              :   }</span>
+<span id="L227"><span class="lineNum">     227</span>              : </span>
+<span id="L228"><span class="lineNum">     228</span>              :   p.camera_rate     = b.positive(&quot;camera_rate&quot;);</span>
+<span id="L229"><span class="lineNum">     229</span>              :   p.lidar_rate      = b.nonNegative(&quot;lidar_rate&quot;);</span>
+<span id="L230"><span class="lineNum">     230</span>              :   p.show_mesh       = b.get&lt;bool&gt;(&quot;show_mesh&quot;);</span>
+<span id="L231"><span class="lineNum">     231</span>              :   p.mount           = b.mount();</span>
+<span id="L232"><span class="lineNum">     232</span>              :   p.intensity       = b.get&lt;bool&gt;(&quot;intensity&quot;);</span>
+<span id="L233"><span class="lineNum">     233</span>              :   p.labels          = b.get&lt;bool&gt;(&quot;labels&quot;);</span>
+<span id="L234"><span class="lineNum">     234</span>              :   p.publish_free    = b.get&lt;bool&gt;(&quot;publish_free&quot;);</span>
+<span id="L235"><span class="lineNum">     235</span>              :   p.noise.enabled   = b.get&lt;bool&gt;(&quot;noise/enabled&quot;);</span>
+<span id="L236"><span class="lineNum">     236</span>              :   p.noise.std_at_1m = b.get&lt;double&gt;(&quot;noise/std_at_1m&quot;);</span>
+<span id="L237"><span class="lineNum">     237</span>              :   p.noise.std_slope = b.get&lt;double&gt;(&quot;noise/std_slope&quot;);</span>
+<span id="L238"><span class="lineNum">     238</span>              : </span>
+<span id="L239"><span class="lineNum">     239</span>              :   return p;</span>
+<span id="L240"><span class="lineNum">     240</span>              : }</span>
+<span id="L241"><span class="lineNum">     241</span>              : </span>
+<span id="L242"><span class="lineNum">     242</span>              : //}</span>
+<span id="L243"><span class="lineNum">     243</span>              : </span>
+<span id="L244"><span class="lineNum">     244</span>              : /* loadType() //{ */</span>
+<span id="L245"><span class="lineNum">     245</span>              : </span>
+<span id="L246"><span class="lineNum">     246</span>              : template &lt;class Params, class Fn&gt;</span>
+<span id="L247"><span class="lineNum">     247</span>              : std::vector&lt;Params&gt; loadInstances(mrs_lib::ParamLoader&amp; loader, const std::string&amp; path, const std::string&amp; count_key, const std::string&amp; instance, Fn load_one) {</span>
+<span id="L248"><span class="lineNum">     248</span>              : </span>
+<span id="L249"><span class="lineNum">     249</span>              :   int count;</span>
+<span id="L250"><span class="lineNum">     250</span>              :   loader.loadParam(path + count_key, count);</span>
+<span id="L251"><span class="lineNum">     251</span>              : </span>
+<span id="L252"><span class="lineNum">     252</span>              :   if (!loader.loadedSuccessfully()) {</span>
+<span id="L253"><span class="lineNum">     253</span>              :     throw std::runtime_error(&quot;missing parameter &quot; + path + count_key);</span>
+<span id="L254"><span class="lineNum">     254</span>              :   }</span>
+<span id="L255"><span class="lineNum">     255</span>              : </span>
+<span id="L256"><span class="lineNum">     256</span>              :   if (count &lt; 0) {</span>
+<span id="L257"><span class="lineNum">     257</span>              :     throw std::runtime_error(path + count_key + &quot; must not be negative, got &quot; + std::to_string(count));</span>
+<span id="L258"><span class="lineNum">     258</span>              :   }</span>
+<span id="L259"><span class="lineNum">     259</span>              : </span>
+<span id="L260"><span class="lineNum">     260</span>              :   std::vector&lt;Params&gt; instances;</span>
+<span id="L261"><span class="lineNum">     261</span>              : </span>
+<span id="L262"><span class="lineNum">     262</span>              :   for (int i = 0; i &lt; count; i++) {</span>
+<span id="L263"><span class="lineNum">     263</span>              :     BlockLoader block(loader, path, instance, i);</span>
+<span id="L264"><span class="lineNum">     264</span>              :     instances.push_back(load_one(block));</span>
+<span id="L265"><span class="lineNum">     265</span>              :   }</span>
+<span id="L266"><span class="lineNum">     266</span>              : </span>
+<span id="L267"><span class="lineNum">     267</span>              :   return instances;</span>
+<span id="L268"><span class="lineNum">     268</span>              : }</span>
+<span id="L269"><span class="lineNum">     269</span>              : </span>
+<span id="L270"><span class="lineNum">     270</span>              : template &lt;class Params, class Fn&gt;</span>
+<span id="L271"><span class="lineNum">     271</span>              : std::vector&lt;Params&gt; loadType(mrs_lib::ParamLoader&amp; loader, const std::string&amp; prefix, const std::string&amp; type, Fn load_one) {</span>
+<span id="L272"><span class="lineNum">     272</span>              :   return loadInstances&lt;Params&gt;(loader, prefix + &quot;sensors/&quot; + type + &quot;/&quot;, &quot;n_sensors&quot;, &quot;sensor_&quot;, load_one);</span>
+<span id="L273"><span class="lineNum">     273</span>              : }</span>
+<span id="L274"><span class="lineNum">     274</span>              : </span>
+<span id="L275"><span class="lineNum">     275</span>              : //}</span>
+<span id="L276"><span class="lineNum">     276</span>              : </span>
+<span id="L277"><span class="lineNum">     277</span>              : }  // namespace</span>
+<span id="L278"><span class="lineNum">     278</span>              : </span>
+<span id="L279"><span class="lineNum">     279</span>              : /* SensorsConfig::highestRate() //{ */</span>
+<span id="L280"><span class="lineNum">     280</span>              : </span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           2 : double SensorsConfig::highestRate() const {</span></span>
+<span id="L282"><span class="lineNum">     282</span>              : </span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           2 :   double highest = 0;</span></span>
+<span id="L284"><span class="lineNum">     284</span>              : </span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">          38 :   const auto take = [&amp;highest](const auto&amp; sensors) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          44 :     for (const auto&amp; s : sensors) {</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">          12 :       highest = std::max(highest, s.rate);</span></span>
+<span id="L288"><span class="lineNum">     288</span>              :     }</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">          38 :   };</span></span>
+<span id="L290"><span class="lineNum">     290</span>              : </span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           2 :   take(rgb);</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           2 :   take(rgb_segmented);</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           2 :   take(depth);</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           2 :   take(instance_seg);</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           2 :   take(fisheye);</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           2 :   take(stereo);</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           2 :   take(event);</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           2 :   take(lidar);</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           2 :   take(rangefinder);</span></span>
+<span id="L300"><span class="lineNum">     300</span>              : </span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           2 :   return highest;</span></span>
+<span id="L302"><span class="lineNum">     302</span>              : }</span>
+<span id="L303"><span class="lineNum">     303</span>              : </span>
+<span id="L304"><span class="lineNum">     304</span>              : //}</span>
+<span id="L305"><span class="lineNum">     305</span>              : </span>
+<span id="L306"><span class="lineNum">     306</span>              : /* loadSensors() //{ */</span>
+<span id="L307"><span class="lineNum">     307</span>              : </span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          10 : SensorsConfig loadSensors(mrs_lib::ParamLoader&amp; loader, const std::string&amp; prefix) {</span></span>
+<span id="L309"><span class="lineNum">     309</span>              : </span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">          10 :   SensorsConfig cfg;</span></span>
+<span id="L311"><span class="lineNum">     311</span>              : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">          13 :   cfg.rgb           = loadType&lt;CameraParams&gt;(loader, prefix, &quot;rgb&quot;, loadCamera);</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           7 :   cfg.rgb_segmented = loadType&lt;CameraParams&gt;(loader, prefix, &quot;rgb_segmented&quot;, loadCamera);</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           7 :   cfg.depth         = loadType&lt;CameraParams&gt;(loader, prefix, &quot;depth&quot;, loadCamera);</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           7 :   cfg.instance_seg  = loadType&lt;CameraParams&gt;(loader, prefix, &quot;instance_seg&quot;, loadCamera);</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           7 :   cfg.fisheye       = loadType&lt;FisheyeParams&gt;(loader, prefix, &quot;fisheye&quot;, loadFisheye);</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           7 :   cfg.stereo        = loadType&lt;StereoParams&gt;(loader, prefix, &quot;stereo&quot;, loadStereo);</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           7 :   cfg.event         = loadType&lt;EventParams&gt;(loader, prefix, &quot;event&quot;, loadEvent);</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           8 :   cfg.lidar         = loadType&lt;LidarParams&gt;(loader, prefix, &quot;lidar&quot;, loadLidar);</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           6 :   cfg.rangefinder   = loadType&lt;RangefinderParams&gt;(loader, prefix, &quot;rangefinder&quot;, loadRangefinder);</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           7 :   cfg.devices       = loadInstances&lt;DeviceParams&gt;(loader, prefix + &quot;devices/&quot;, &quot;n_devices&quot;, &quot;device_&quot;, loadDevice);</span></span>
+<span id="L322"><span class="lineNum">     322</span>              : </span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           5 :   return cfg;</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           5 : }</span></span>
+<span id="L325"><span class="lineNum">     325</span>              : </span>
+<span id="L326"><span class="lineNum">     326</span>              : //}</span>
+<span id="L327"><span class="lineNum">     327</span>              : </span>
+<span id="L328"><span class="lineNum">     328</span>              : /* deviceNames() //{ */</span>
+<span id="L329"><span class="lineNum">     329</span>              : </span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           1 : std::vector&lt;std::string&gt; deviceNames(const std::vector&lt;DeviceParams&gt;&amp; devices) {</span></span>
+<span id="L331"><span class="lineNum">     331</span>              : </span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           1 :   std::map&lt;std::string, int&gt; seen;</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1 :   std::vector&lt;std::string&gt;   names;</span></span>
+<span id="L334"><span class="lineNum">     334</span>              : </span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           4 :   for (const auto&amp; d : devices) {</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">           6 :     names.push_back(d.type + &quot;_&quot; + std::to_string(seen[d.type]++));</span></span>
+<span id="L337"><span class="lineNum">     337</span>              :   }</span>
+<span id="L338"><span class="lineNum">     338</span>              : </span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1 :   return names;</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           1 : }</span></span>
+<span id="L341"><span class="lineNum">     341</span>              : </span>
+<span id="L342"><span class="lineNum">     342</span>              : //}</span>
+<span id="L343"><span class="lineNum">     343</span>              : </span>
+<span id="L344"><span class="lineNum">     344</span>              : /* loadScene() //{ */</span>
+<span id="L345"><span class="lineNum">     345</span>              : </span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           4 : std::string loadScene(const std::string&amp; path) {</span></span>
+<span id="L347"><span class="lineNum">     347</span>              : </span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           4 :   YAML::Node scene;</span></span>
+<span id="L349"><span class="lineNum">     349</span>              : </span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           4 :   try {</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">           4 :     scene = YAML::LoadFile(path);</span></span>
+<span id="L352"><span class="lineNum">     352</span>              :   }</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           1 :   catch (const YAML::Exception&amp; e) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           4 :     throw std::runtime_error(&quot;could not read scene &quot; + path + &quot;: &quot; + e.what());</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">           1 :   }</span></span>
+<span id="L356"><span class="lineNum">     356</span>              : </span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           6 :   if (!scene.IsMap() || !scene[&quot;objects&quot;] || !scene[&quot;objects&quot;].IsSequence()) {</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">           3 :     throw std::runtime_error(&quot;scene &quot; + path + &quot; has no list of objects&quot;);</span></span>
+<span id="L359"><span class="lineNum">     359</span>              :   }</span>
+<span id="L360"><span class="lineNum">     360</span>              : </span>
+<span id="L361"><span class="lineNum">     361</span>              :   // z = 0 means the floor here, as it does for a UAV's spawn</span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">           4 :   if (!scene[&quot;frame&quot;]) {</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">           2 :     scene[&quot;frame&quot;] = &quot;ground&quot;;</span></span>
+<span id="L364"><span class="lineNum">     364</span>              :   }</span>
+<span id="L365"><span class="lineNum">     365</span>              : </span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">           4 :   return YAML::Dump(scene);</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">           4 : }</span></span>
+<span id="L368"><span class="lineNum">     368</span>              : </span>
+<span id="L369"><span class="lineNum">     369</span>              : //}</span>
+<span id="L370"><span class="lineNum">     370</span>              : </span>
+<span id="L371"><span class="lineNum">     371</span>              : /* validateSensorKeys() //{ */</span>
+<span id="L372"><span class="lineNum">     372</span>              : </span>
+<span id="L373"><span class="lineNum">     373</span>              : namespace</span>
+<span id="L374"><span class="lineNum">     374</span>              : {</span>
+<span id="L375"><span class="lineNum">     375</span>              : </span>
+<span id="L376"><span class="lineNum">     376</span>              : // &quot;&quot; when every key under block also exists under reference</span>
+<span id="L377"><span class="lineNum">     377</span>              : std::string unknownKey(const YAML::Node&amp; block, const YAML::Node&amp; reference, const std::string&amp; path) {</span>
+<span id="L378"><span class="lineNum">     378</span>              : </span>
+<span id="L379"><span class="lineNum">     379</span>              :   if (!block.IsMap()) {</span>
+<span id="L380"><span class="lineNum">     380</span>              :     return &quot;&quot;;</span>
+<span id="L381"><span class="lineNum">     381</span>              :   }</span>
+<span id="L382"><span class="lineNum">     382</span>              : </span>
+<span id="L383"><span class="lineNum">     383</span>              :   for (const auto&amp; child : block) {</span>
+<span id="L384"><span class="lineNum">     384</span>              : </span>
+<span id="L385"><span class="lineNum">     385</span>              :     const auto key = child.first.as&lt;std::string&gt;();</span>
+<span id="L386"><span class="lineNum">     386</span>              : </span>
+<span id="L387"><span class="lineNum">     387</span>              :     if (!reference.IsMap() || !reference[key]) {</span>
+<span id="L388"><span class="lineNum">     388</span>              :       return path + key;</span>
+<span id="L389"><span class="lineNum">     389</span>              :     }</span>
+<span id="L390"><span class="lineNum">     390</span>              : </span>
+<span id="L391"><span class="lineNum">     391</span>              :     const auto nested = unknownKey(child.second, reference[key], path + key + &quot;/&quot;);</span>
+<span id="L392"><span class="lineNum">     392</span>              : </span>
+<span id="L393"><span class="lineNum">     393</span>              :     if (!nested.empty()) {</span>
+<span id="L394"><span class="lineNum">     394</span>              :       return nested;</span>
+<span id="L395"><span class="lineNum">     395</span>              :     }</span>
+<span id="L396"><span class="lineNum">     396</span>              :   }</span>
+<span id="L397"><span class="lineNum">     397</span>              : </span>
+<span id="L398"><span class="lineNum">     398</span>              :   return &quot;&quot;;</span>
+<span id="L399"><span class="lineNum">     399</span>              : }</span>
+<span id="L400"><span class="lineNum">     400</span>              : </span>
+<span id="L401"><span class="lineNum">     401</span>              : // &quot;&quot; when every key of block is the count, the default or an in-range instance holding only default keys</span>
+<span id="L402"><span class="lineNum">     402</span>              : std::string checkInstances(const YAML::Node&amp; block, const YAML::Node&amp; defaults, const std::string&amp; path, const std::string&amp; count_key, const std::string&amp; instance,</span>
+<span id="L403"><span class="lineNum">     403</span>              :                            int count) {</span>
+<span id="L404"><span class="lineNum">     404</span>              : </span>
+<span id="L405"><span class="lineNum">     405</span>              :   for (const auto&amp; child : block) {</span>
+<span id="L406"><span class="lineNum">     406</span>              : </span>
+<span id="L407"><span class="lineNum">     407</span>              :     const auto key = child.first.as&lt;std::string&gt;();</span>
+<span id="L408"><span class="lineNum">     408</span>              : </span>
+<span id="L409"><span class="lineNum">     409</span>              :     if (key == count_key || key == &quot;default&quot;) {</span>
+<span id="L410"><span class="lineNum">     410</span>              :       continue;</span>
+<span id="L411"><span class="lineNum">     411</span>              :     }</span>
+<span id="L412"><span class="lineNum">     412</span>              : </span>
+<span id="L413"><span class="lineNum">     413</span>              :     bool in_range = false;</span>
+<span id="L414"><span class="lineNum">     414</span>              : </span>
+<span id="L415"><span class="lineNum">     415</span>              :     if (key.rfind(instance, 0) == 0) {</span>
+<span id="L416"><span class="lineNum">     416</span>              :       try {</span>
+<span id="L417"><span class="lineNum">     417</span>              :         size_t    used  = 0;</span>
+<span id="L418"><span class="lineNum">     418</span>              :         const int index = std::stoi(key.substr(instance.size()), &amp;used);</span>
+<span id="L419"><span class="lineNum">     419</span>              :         in_range        = used == key.size() - instance.size() &amp;&amp; index &gt;= 0 &amp;&amp; index &lt; count;</span>
+<span id="L420"><span class="lineNum">     420</span>              :       }</span>
+<span id="L421"><span class="lineNum">     421</span>              :       catch (const std::exception&amp;) {</span>
+<span id="L422"><span class="lineNum">     422</span>              :       }</span>
+<span id="L423"><span class="lineNum">     423</span>              :     }</span>
+<span id="L424"><span class="lineNum">     424</span>              : </span>
+<span id="L425"><span class="lineNum">     425</span>              :     if (!in_range) {</span>
+<span id="L426"><span class="lineNum">     426</span>              :       return &quot;unexpected key &quot; + path + key + &quot; (&quot; + count_key + &quot; is &quot; + std::to_string(count) + &quot;)&quot;;</span>
+<span id="L427"><span class="lineNum">     427</span>              :     }</span>
+<span id="L428"><span class="lineNum">     428</span>              : </span>
+<span id="L429"><span class="lineNum">     429</span>              :     const auto unknown = unknownKey(child.second, defaults, path + key + &quot;/&quot;);</span>
+<span id="L430"><span class="lineNum">     430</span>              : </span>
+<span id="L431"><span class="lineNum">     431</span>              :     if (!unknown.empty()) {</span>
+<span id="L432"><span class="lineNum">     432</span>              :       return &quot;unknown parameter &quot; + unknown + &quot;, it is not in the default block&quot;;</span>
+<span id="L433"><span class="lineNum">     433</span>              :     }</span>
+<span id="L434"><span class="lineNum">     434</span>              :   }</span>
+<span id="L435"><span class="lineNum">     435</span>              : </span>
+<span id="L436"><span class="lineNum">     436</span>              :   return &quot;&quot;;</span>
+<span id="L437"><span class="lineNum">     437</span>              : }</span>
+<span id="L438"><span class="lineNum">     438</span>              : </span>
+<span id="L439"><span class="lineNum">     439</span>              : }  // namespace</span>
+<span id="L440"><span class="lineNum">     440</span>              : </span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">          11 : std::string validateSensorKeys(const std::vector&lt;std::string&gt;&amp; yaml_files, const std::string&amp; root_key) {</span></span>
+<span id="L442"><span class="lineNum">     442</span>              : </span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaGNC">          11 :   std::vector&lt;YAML::Node&gt; sensors, devices;</span></span>
+<span id="L444"><span class="lineNum">     444</span>              : </span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">          30 :   for (const auto&amp; file : yaml_files) {</span></span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">          19 :     const YAML::Node root = YAML::LoadFile(file);</span></span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">          52 :     if (root[root_key] &amp;&amp; root[root_key][&quot;sensors&quot;]) {</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">          15 :       sensors.push_back(root[root_key][&quot;sensors&quot;]);</span></span>
+<span id="L449"><span class="lineNum">     449</span>              :     }</span>
+<span id="L450"><span class="lineNum">     450</span> <span class="tlaGNC">          48 :     if (root[root_key] &amp;&amp; root[root_key][&quot;devices&quot;]) {</span></span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">          11 :       devices.push_back(root[root_key][&quot;devices&quot;]);</span></span>
+<span id="L452"><span class="lineNum">     452</span>              :     }</span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">          19 :   }</span></span>
+<span id="L454"><span class="lineNum">     454</span>              : </span>
+<span id="L455"><span class="lineNum">     455</span>              :   // the first file that sets a count or a default wins, as in ParamLoader</span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">          11 :   std::map&lt;std::string, int&gt;        counts;</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">          11 :   std::map&lt;std::string, YAML::Node&gt; defaults;</span></span>
+<span id="L458"><span class="lineNum">     458</span>              : </span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">          26 :   for (const auto&amp; s : sensors) {</span></span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">         227 :     for (const auto&amp; type : s) {</span></span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">         106 :       const auto name = type.first.as&lt;std::string&gt;();</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">         314 :       if (type.second[&quot;n_sensors&quot;] &amp;&amp; !counts.count(name)) {</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">         100 :         counts[name] = type.second[&quot;n_sensors&quot;].as&lt;int&gt;();</span></span>
+<span id="L464"><span class="lineNum">     464</span>              :       }</span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         304 :       if (type.second[&quot;default&quot;] &amp;&amp; !defaults.count(name)) {</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">          99 :         defaults[name] = type.second[&quot;default&quot;];</span></span>
+<span id="L467"><span class="lineNum">     467</span>              :       }</span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">         136 :     }</span></span>
+<span id="L469"><span class="lineNum">     469</span>              :   }</span>
+<span id="L470"><span class="lineNum">     470</span>              : </span>
+<span id="L471"><span class="lineNum">     471</span> <span class="tlaGNC">          11 :   const std::string base = root_key + &quot;/sensors/&quot;;</span></span>
+<span id="L472"><span class="lineNum">     472</span>              : </span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">          20 :   for (const auto&amp; s : sensors) {</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">         147 :     for (const auto&amp; type : s) {</span></span>
+<span id="L475"><span class="lineNum">     475</span>              : </span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">          71 :       const auto name = type.first.as&lt;std::string&gt;();</span></span>
+<span id="L477"><span class="lineNum">     477</span>              : </span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">          71 :       if (std::find(kSensorTypes.begin(), kSensorTypes.end(), name) == kSensorTypes.end()) {</span></span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">           2 :         return &quot;unknown sensor type &quot; + base + name;</span></span>
+<span id="L480"><span class="lineNum">     480</span>              :       }</span>
+<span id="L481"><span class="lineNum">     481</span>              : </span>
+<span id="L482"><span class="lineNum">     482</span>              :       // a file's own count bounds its own blocks</span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">         140 :       const int count = type.second[&quot;n_sensors&quot;] ? type.second[&quot;n_sensors&quot;].as&lt;int&gt;() : counts[name];</span></span>
+<span id="L484"><span class="lineNum">     484</span>              : </span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">         210 :       const auto error = checkInstances(type.second, defaults[name], base + name + &quot;/&quot;, &quot;n_sensors&quot;, &quot;sensor_&quot;, count);</span></span>
+<span id="L486"><span class="lineNum">     486</span>              : </span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">          70 :       if (!error.empty()) {</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">           3 :         return error;</span></span>
+<span id="L489"><span class="lineNum">     489</span>              :       }</span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">         100 :     }</span></span>
+<span id="L491"><span class="lineNum">     491</span>              :   }</span>
+<span id="L492"><span class="lineNum">     492</span>              : </span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">           7 :   int        n_devices = 0;</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">           7 :   YAML::Node device_defaults;</span></span>
+<span id="L495"><span class="lineNum">     495</span>              : </span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          16 :   for (auto it = devices.rbegin(); it != devices.rend(); ++it) {</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">          18 :     if ((*it)[&quot;n_devices&quot;]) {</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">           8 :       n_devices = (*it)[&quot;n_devices&quot;].as&lt;int&gt;();</span></span>
+<span id="L499"><span class="lineNum">     499</span>              :     }</span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">          18 :     if ((*it)[&quot;default&quot;]) {</span></span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">           7 :       device_defaults = (*it)[&quot;default&quot;];</span></span>
+<span id="L502"><span class="lineNum">     502</span>              :     }</span>
+<span id="L503"><span class="lineNum">     503</span>              :   }</span>
+<span id="L504"><span class="lineNum">     504</span>              : </span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">          12 :   for (const auto&amp; d : devices) {</span></span>
+<span id="L506"><span class="lineNum">     506</span>              : </span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC">          14 :     const int count = d[&quot;n_devices&quot;] ? d[&quot;n_devices&quot;].as&lt;int&gt;() : n_devices;</span></span>
+<span id="L508"><span class="lineNum">     508</span>              : </span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaGNC">          14 :     const auto error = checkInstances(d, device_defaults, root_key + &quot;/devices/&quot;, &quot;n_devices&quot;, &quot;device_&quot;, count);</span></span>
+<span id="L510"><span class="lineNum">     510</span>              : </span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">           7 :     if (!error.empty()) {</span></span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">           2 :       return error;</span></span>
+<span id="L513"><span class="lineNum">     513</span>              :     }</span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">           7 :   }</span></span>
+<span id="L515"><span class="lineNum">     515</span>              : </span>
+<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">           5 :   return &quot;&quot;;</span></span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">          18 : }</span></span>
+<span id="L518"><span class="lineNum">     518</span>              : </span>
+<span id="L519"><span class="lineNum">     519</span>              : //}</span>
+<span id="L520"><span class="lineNum">     520</span>              : </span>
+<span id="L521"><span class="lineNum">     521</span>              : }  // namespace mrs_uav_flightforge_simulator</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.1-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

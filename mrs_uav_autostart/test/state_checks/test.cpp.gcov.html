@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - MRS UAV System - Test coverage report - mrs_uav_autostart/test/state_checks/test.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../../../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../../../index.html" target="_parent" title="Click to go to top-level">top level</a> - <a href="index.html" target="_parent" title="Click to go to directory mrs_uav_autostart/test/state_checks">mrs_uav_autostart/test/state_checks</a> - test.cpp<span style="font-size: 80%;"> (source / <a href="test.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead" title="Exercised code only">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">MRS UAV System - Test coverage report</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">22</td>
+            <td class="headerCovTableEntry">22</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-12 11:43:03</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Legend:</td>
+            <td class="headerValueLeg">            Lines:&nbsp&nbsp&nbsp&nbsp
+            <span class="coverLegendCov">hit</span>
+            <span class="coverLegendNoCov">not hit</span>
+</td>
+            <td></td>
+          </tr>
+                  <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>              : #include &lt;string&gt;</span>
+<span id="L2"><span class="lineNum">       2</span>              : #include &lt;vector&gt;</span>
+<span id="L3"><span class="lineNum">       3</span>              : </span>
+<span id="L4"><span class="lineNum">       4</span>              : #include &lt;gtest/gtest.h&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>              : </span>
+<span id="L6"><span class="lineNum">       6</span>              : #include &lt;mrs_uav_autostart/state_checks.hpp&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>              : </span>
+<span id="L8"><span class="lineNum">       8</span>              : using namespace mrs_uav_autostart;</span>
+<span id="L9"><span class="lineNum">       9</span>              : </span>
+<span id="L10"><span class="lineNum">      10</span>              : struct Expected</span>
+<span id="L11"><span class="lineNum">      11</span>              : {</span>
+<span id="L12"><span class="lineNum">      12</span>              :   uint8_t state;</span>
+<span id="L13"><span class="lineNum">      13</span>              :   bool    confirmed;</span>
+<span id="L14"><span class="lineNum">      14</span>              :   bool    armed;</span>
+<span id="L15"><span class="lineNum">      15</span>              :   bool    mrs_flying;</span>
+<span id="L16"><span class="lineNum">      16</span>              :   bool    takeoff_interrupted;</span>
+<span id="L17"><span class="lineNum">      17</span>              : };</span>
+<span id="L18"><span class="lineNum">      18</span>              : </span>
+<span id="L19"><span class="lineNum">      19</span>              : // every State::STATE_*, in order (NO_LINK is the last one)</span>
+<span id="L20"><span class="lineNum">      20</span>              : // clang-format off</span>
+<span id="L21"><span class="lineNum">      21</span>              : const std::vector&lt;Expected&gt; all_states = {</span>
+<span id="L22"><span class="lineNum">      22</span>              :   // state                      confirmed  armed  mrs_flying  takeoff_interrupted</span>
+<span id="L23"><span class="lineNum">      23</span>              :   {State::STATE_UNKNOWN,        false,     false, false,      false},</span>
+<span id="L24"><span class="lineNum">      24</span>              :   {State::STATE_DISARMED,       true,      false, false,      true},</span>
+<span id="L25"><span class="lineNum">      25</span>              :   {State::STATE_ARMED,          true,      true,  false,      true},</span>
+<span id="L26"><span class="lineNum">      26</span>              :   {State::STATE_OFFBOARD,       true,      true,  false,      false}, // may still read OFFBOARD right after the takeoff call</span>
+<span id="L27"><span class="lineNum">      27</span>              :   {State::STATE_MANUAL,         true,      true,  false,      true},</span>
+<span id="L28"><span class="lineNum">      28</span>              :   {State::STATE_TAKEOFF,        true,      true,  true,       false},</span>
+<span id="L29"><span class="lineNum">      29</span>              :   {State::STATE_LAND,           true,      true,  true,       true},</span>
+<span id="L30"><span class="lineNum">      30</span>              :   {State::STATE_RC_MODE,        true,      true,  true,       false},</span>
+<span id="L31"><span class="lineNum">      31</span>              :   {State::STATE_HOVER,          true,      true,  true,       false},</span>
+<span id="L32"><span class="lineNum">      32</span>              :   {State::STATE_GOTO,           true,      true,  true,       false},</span>
+<span id="L33"><span class="lineNum">      33</span>              :   {State::STATE_TRAJECTORY,     true,      true,  true,       false},</span>
+<span id="L34"><span class="lineNum">      34</span>              :   {State::STATE_MIDAIR,         true,      true,  true,       false},</span>
+<span id="L35"><span class="lineNum">      35</span>              :   {State::STATE_EHOVER,         true,      true,  true,       true},</span>
+<span id="L36"><span class="lineNum">      36</span>              :   {State::STATE_ELAND,          true,      true,  true,       true},</span>
+<span id="L37"><span class="lineNum">      37</span>              :   {State::STATE_FAILSAFE,       true,      true,  true,       true},</span>
+<span id="L38"><span class="lineNum">      38</span>              :   {State::STATE_FLIP,           true,      true,  true,       false},</span>
+<span id="L39"><span class="lineNum">      39</span>              :   {State::STATE_NO_LINK,        false,     false, false,      false},</span>
+<span id="L40"><span class="lineNum">      40</span>              : };</span>
+<span id="L41"><span class="lineNum">      41</span>              : // clang-format on</span>
+<span id="L42"><span class="lineNum">      42</span>              : </span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">           5 : TEST(StateChecks, coversAllStates) {</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">           2 :   ASSERT_EQ(all_states.size(), size_t(State::STATE_NO_LINK) + 1);</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">          36 :   for (size_t i = 0; i &lt; all_states.size(); i++) {</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">          68 :     EXPECT_EQ(all_states[i].state, i);</span></span>
+<span id="L47"><span class="lineNum">      47</span>              :   }</span>
+<span id="L48"><span class="lineNum">      48</span>              : }</span>
+<span id="L49"><span class="lineNum">      49</span>              : </span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">           5 : TEST(StateChecks, classifiesEveryState) {</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          36 :   for (const auto &amp;e : all_states) {</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">          68 :     SCOPED_TRACE(&quot;state &quot; + std::to_string(e.state));</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">          34 :     EXPECT_EQ(isConfirmed(e.state), e.confirmed);</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">          68 :     EXPECT_EQ(isArmed(e.state), e.armed);</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          46 :     EXPECT_EQ(isMrsFlying(e.state), e.mrs_flying);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          34 :     EXPECT_EQ(isTakeoffInterrupted(e.state), e.takeoff_interrupted);</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          34 :   }</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">           2 : }</span></span>
+<span id="L59"><span class="lineNum">      59</span>              : </span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">           5 : TEST(StateChecks, isPossiblyInTheAir) {</span></span>
+<span id="L61"><span class="lineNum">      61</span>              : </span>
+<span id="L62"><span class="lineNum">      62</span>              :   // on the ground only when all three heuristics agree</span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">          18 :   for (int mask = 0; mask &lt; 8; mask++) {</span></span>
+<span id="L64"><span class="lineNum">      64</span>              : </span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          16 :     mrs_msgs::msg::PreflightStatus preflight;</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          16 :     preflight.speed_ok  = mask &amp; 1;</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          16 :     preflight.height_ok = mask &amp; 2;</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          16 :     preflight.gyro_ok   = mask &amp; 4;</span></span>
+<span id="L69"><span class="lineNum">      69</span>              : </span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">          24 :     EXPECT_EQ(isPossiblyInTheAir(preflight), mask != 7)</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          16 :         &lt;&lt; &quot;speed_ok=&quot; &lt;&lt; preflight.speed_ok &lt;&lt; &quot; height_ok=&quot; &lt;&lt; preflight.height_ok &lt;&lt; &quot; gyro_ok=&quot; &lt;&lt; preflight.gyro_ok;</span></span>
+<span id="L72"><span class="lineNum">      72</span>              :   }</span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">           2 : }</span></span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com//linux-test-project/lcov" target="_parent">LCOV version 2.3.1-1</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
