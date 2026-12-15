@@ -37,7 +37,8 @@ if [ -s $ROSDEP_FILE ]; then
 
   echo "yaml file://$ROSDEP_FILE" | tee /etc/ros/rosdep/sources.list.d/temp.list
 
-  rosdep --rosdistro=$ROS_DISTRO update
+  # retried: one unreachable source fails the whole update, e.g. "HTTP Error 503: Service Unavailable" from github.io
+  for i in 1 2 3 4; do rosdep --rosdistro=$ROS_DISTRO update && break; [ $i -lt 4 ] || exit 1; echo "$0: rosdep update failed, retrying"; sleep 5; done
 
 fi
 
