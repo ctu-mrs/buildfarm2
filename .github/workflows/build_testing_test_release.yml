@@ -42,6 +42,16 @@ jobs:
       - id: init_artifacts
         run: |
           mkdir -p ${{env.ARTIFACTS_FOLDER}}
+      # the build, the tests and the merge to release all use these commits, even if somebody pushes in the meantime
+      - id: pin_refs
+        run: |
+          ./scripts/pin_refs.py ${{env.VARIANT}} ${{env.ARTIFACTS_FOLDER}}/pinned_refs.txt
+      - name: Save pinned refs
+        uses: actions/upload-artifact@v7
+        with:
+          name: pinned_refs
+          path: ${{env.ARTIFACTS_FOLDER}}/pinned_refs.txt
+          overwrite: true
       - id: prime_image
         run: |
           ./ci_scripts/docker/prime_image/prime_image.sh ${{env.BASE_IMAGE}} ${{env.BUILDER_IMAGE}} ${{env.VARIANT}} ${{env.ARTIFACTS_FOLDER}} buildfarm2
@@ -250,6 +260,8 @@ jobs:
     needs: [collect-artifacts, wait-for-ppa]
     if: always() && needs.collect-artifacts.result == 'success' && needs.wait-for-ppa.result != 'failure' && needs.wait-for-ppa.result != 'cancelled'
     uses: ctu-mrs/buildfarm2/.github/workflows/rostest_merge_to_release.yml@master
+    with:
+      pinned_refs_artifact: pinned_refs
     secrets:
       PUSH_TOKEN: ${{secrets.PUSH_TOKEN}}
       PRIVATE_PPA_TOKEN: ${{ secrets.PRIVATE_PPA_TOKEN }}

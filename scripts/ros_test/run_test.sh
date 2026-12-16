@@ -109,8 +109,11 @@ echo "$THIS_TEST_REPOS" | while IFS= read -r REPO; do
   BRANCH=$(echo "$REPO" | awk '{print $3}')
   GITMAN=$(echo "$REPO" | awk '{print $4}')
 
-  [ ! -e ${PACKAGE} ] && echo "$0: cloning '$URL --depth 1 --branch $BRANCH' into '$PACKAGE'" || echo "$0: not cloning, already there"
-  [ ! -e ${PACKAGE} ] && git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH $PACKAGE || echo "$0: not cloning, already there"
+  if [ ! -e ${PACKAGE} ]; then
+    $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH $WORKSPACE_FOLDER/src/$PACKAGE $PACKAGE $ARTIFACTS_FOLDER/pinned_refs.txt
+  else
+    echo "$0: not cloning, already there"
+  fi
 
   if [[ "$GITMAN" == "True" ]]; then
     cd $PACKAGE

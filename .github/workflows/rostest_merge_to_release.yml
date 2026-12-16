@@ -2,6 +2,12 @@ name: rostest_merge_to_release
 
 on:
   workflow_call:
+    inputs:
+      pinned_refs_artifact:
+        description: 'Artifact with the commits pinned by scripts/pin_refs.py, the branch heads are used without it'
+        required: false
+        type: string
+        default: ''
     secrets:
       PUSH_TOKEN:
         required: true
@@ -48,6 +54,13 @@ jobs:
       - id: init_artifacts
         run: |
           mkdir -p ${{env.ARTIFACTS_FOLDER}}
+      # passed on to the test jobs inside artifacts_workspace
+      - name: Load pinned refs
+        if: inputs.pinned_refs_artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.pinned_refs_artifact }}
+          path: ${{env.ARTIFACTS_FOLDER}}
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
@@ -127,11 +140,18 @@ jobs:
     needs: test-job
     env:
       PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+      PINNED_REFS: /tmp/pinned_refs/pinned_refs.txt
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           submodules: 'recursive'
+      - name: Load pinned refs
+        if: inputs.pinned_refs_artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.pinned_refs_artifact }}
+          path: /tmp/pinned_refs
       - id: merge
         run: |
           ./scripts/merge_push_to_release.sh

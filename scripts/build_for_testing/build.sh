@@ -74,8 +74,7 @@ echo "$FULL_COVERAGE_REPOS" | while IFS= read -r REPO; do
   #   continue
   # fi
 
-  echo "$0: cloning '$URL --depth 1 --branch $BRANCH' into '$PACKAGE'"
-  git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH $PACKAGE
+  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH /tmp/workspace/src/$PACKAGE $PACKAGE $ARTIFACTS_FOLDER/pinned_refs.txt
 
   if [[ "$GITMAN" == "True" ]]; then
     cd $PACKAGE

@@ -133,6 +133,9 @@ jobs:
           # the base sha is identical in all of them, just copy the first one found
           find /tmp/all_artifacts -name "base_sha.txt" -print -quit | xargs -I {} cp {} ${{env.ARTIFACTS_FOLDER}}/
 
+          # the commits pinned at the start of the run (only build_testing_test_release has them) are identical too
+          find /tmp/all_artifacts -name "pinned_refs.txt" -print -quit | xargs -I {} cp {} ${{env.ARTIFACTS_FOLDER}}/
+
           # compiled.txt is a plain list of packages, merge it by unique lines
           touch ${{env.ARTIFACTS_FOLDER}}/compiled.txt
           find /tmp/all_artifacts -name "compiled.txt" -exec cat {} + | sort -u > ${{env.ARTIFACTS_FOLDER}}/compiled.txt

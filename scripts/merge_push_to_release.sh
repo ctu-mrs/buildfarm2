@@ -19,6 +19,18 @@ REPO_PATH = os.environ.get("REPO_PATH", ".")
 PUSH_TOKEN = os.environ.get("PUSH_TOKEN", "")
 LOCATION = os.environ.get("LOCATION", "/tmp/git")
 ARCH = os.environ.get("ARCH", "amd64")
+PINNED_REFS = os.environ.get("PINNED_REFS", "")
+
+# the commits the pipeline built and tested (scripts/pin_refs.py), merged instead of the branch
+# head, which may have moved on since; without the file the branch head is merged
+PINNED = {}
+if PINNED_REFS and os.path.exists(PINNED_REFS):
+    with open(PINNED_REFS) as f:
+        for line in f:
+            if line.strip():
+                name, sha = line.split()
+                PINNED[name] = sha
+    print(f"[fast_merge_push] Merging the {len(PINNED)} commits pinned at the start of the pipeline")
 
 def load_packages():
     pkgs = []
@@ -60,7 +72,10 @@ def check_branch_status(pkg):
             shas[branch] = sha
 
     rel_sha = shas.get(rel)
-    test_sha = shas.get(test)
+    head_sha = shas.get(test)
+    test_sha = PINNED.get(pkg["name"], head_sha) if head_sha is not None else None
+    if test_sha != head_sha:
+        print(f"[fast_merge_push] {pkg['name']}: {test} moved to {head_sha[:7]} after the pipeline started, merging the pinned {test_sha[:7]}")
     needs_merge = (test_sha is not None) and (rel_sha != test_sha)
     return pkg, needs_merge, rel_sha, test_sha
 
@@ -104,15 +119,16 @@ for p, _, rel_sha, test_sha in to_merge:
         subprocess.run(["git", "clone", auth_url, "--branch", test, pkg_dir], check=True)
         subprocess.run(["git", "-C", pkg_dir, "config", "user.name", "cturmrsbot"], check=True)
         subprocess.run(["git", "-C", pkg_dir, "config", "user.email", "154206578+cturmrsbot@users.noreply.github.com"], check=True)
-        subprocess.run(["git", "-C", pkg_dir, "checkout", "-b", rel], check=True)
+        subprocess.run(["git", "-C", pkg_dir, "checkout", "-b", rel, test_sha], check=True)
         subprocess.run(["git", "-C", pkg_dir, "push", "-u", "origin", rel], check=True)
     else:
         print(f"[fast_merge_push] Cloning '{rel}'...")
         subprocess.run(["git", "clone", auth_url, "--branch", rel, pkg_dir], check=True)
         subprocess.run(["git", "-C", pkg_dir, "config", "user.name", "cturmrsbot"], check=True)
         subprocess.run(["git", "-C", pkg_dir, "config", "user.email", "154206578+cturmrsbot@users.noreply.github.com"], check=True)
-        print(f"[fast_merge_push] Merging 'origin/{test}' into '{rel}'...")
-        subprocess.run(["git", "-C", pkg_dir, "merge", f"origin/{test}", "-m", f"Merge {test} into {rel}"], check=True)
+        print(f"[fast_merge_push] Merging '{test}' ({test_sha[:7]}) into '{rel}'...")
+        subprocess.run(["git", "-C", pkg_dir, "fetch", "origin", test_sha], check=True)
+        subprocess.run(["git", "-C", pkg_dir, "merge", test_sha, "-m", f"Merge {test} into {rel}"], check=True)
         print(f"[fast_merge_push] Dry-run pushing '{rel}'...")
         subprocess.run(["git", "-C", pkg_dir, "push", "--dry-run"], check=True)
         print(f"[fast_merge_push] Pushing '{rel}'...")
