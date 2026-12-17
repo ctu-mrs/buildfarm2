@@ -64,9 +64,9 @@ px4_firmware:
     testing: 1.17.0-dev
     stable: 1.17.0-dev
 
-libcamera_ros:
+mrs_libcamera:
   architecture: [amd64, arm64]
-  source: https://github.com/ctu-mrs/libcamera_ros
+  source: https://github.com/ctu-mrs/mrs_libcamera
   gitman: false
   generate_docker_image: false
   nix: false
