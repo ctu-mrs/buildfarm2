@@ -140,7 +140,6 @@ jobs:
     needs: test-job
     env:
       PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}
-      PINNED_REFS: /tmp/pinned_refs/pinned_refs.txt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -151,8 +150,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.pinned_refs_artifact }}
-          path: /tmp/pinned_refs
+          path: ${{env.ARTIFACTS_FOLDER}}
       - id: merge
+        env:
+          PINNED_REFS: ${{env.ARTIFACTS_FOLDER}}/pinned_refs.txt
         run: |
           ./scripts/merge_push_to_release.sh
 

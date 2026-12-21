@@ -46,6 +46,7 @@ jobs:
       - id: pin_refs
         run: |
           ./scripts/pin_refs.py ${{env.VARIANT}} ${{env.ARTIFACTS_FOLDER}}/pinned_refs.txt
+      # pinned_refs.txt also travels inside 'artifacts' to the build groups; this small copy is for the jobs that would otherwise download all the debs
       - name: Save pinned refs
         uses: actions/upload-artifact@v7
         with:
@@ -97,10 +98,10 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: pinned_refs
-          path: /tmp/pinned_refs
+          path: ${{env.ARTIFACTS_FOLDER}}
       - id: generate
         run: |
-          JSON_GROUPS=$(./scripts/get_build_matrix.sh ${{env.APP_LIST}} ${{env.VARIANT}} true /tmp/pinned_refs/pinned_refs.txt)
+          JSON_GROUPS=$(./scripts/get_build_matrix.sh ${{env.APP_LIST}} ${{env.VARIANT}} true ${{env.ARTIFACTS_FOLDER}}/pinned_refs.txt)
           echo "group_0=$(echo $JSON_GROUPS | jq -c '.group_0 // []')" >> "$GITHUB_OUTPUT"
           echo "group_1=$(echo $JSON_GROUPS | jq -c '.group_1 // []')" >> "$GITHUB_OUTPUT"
           echo "group_2=$(echo $JSON_GROUPS | jq -c '.group_2 // []')" >> "$GITHUB_OUTPUT"

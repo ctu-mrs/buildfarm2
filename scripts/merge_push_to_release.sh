@@ -26,10 +26,7 @@ PINNED_REFS = os.environ.get("PINNED_REFS", "")
 PINNED = {}
 if PINNED_REFS and os.path.exists(PINNED_REFS):
     with open(PINNED_REFS) as f:
-        for line in f:
-            if line.strip():
-                name, sha = line.split()
-                PINNED[name] = sha
+        PINNED = dict(line.split() for line in f if line.strip())
     print(f"[fast_merge_push] Merging the {len(PINNED)} commits pinned at the start of the pipeline")
 
 def load_packages():
