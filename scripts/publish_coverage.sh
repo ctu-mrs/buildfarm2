@@ -67,8 +67,8 @@ echo "$FULL_COVERAGE_REPOS" | while IFS= read -r REPO; do
   #   continue
   # fi
 
-  echo "$0: cloning '$URL --depth 1 --branch $BRANCH' into '$PACKAGE'"
-  git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH $PACKAGE
+  # the commits pinned by build_testing_test_release come with the test artifacts, so the sources match the coverage data
+  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH /tmp/workspace/src/$PACKAGE $PACKAGE $ARTIFACT_FOLDER/pinned_refs.txt
 
   if [[ "$GITMAN" == "True" ]]; then
     cd $PACKAGE

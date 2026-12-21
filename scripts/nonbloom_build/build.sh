@@ -62,8 +62,7 @@ echo "$REPOS" | while IFS= read -r REPO; do
   BRANCH=$(echo "$REPO" | awk '{print $3}')
   GITMAN=$(echo "$REPO" | awk '{print $4}')
 
-  echo "$0: cloning '$URL --depth 1 --branch $BRANCH' into '$REPO'"
-  [ -e repository ] && rm -rf repository || git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH repository
+  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH /tmp/repository $REPO_NAME
 
   if [[ "$GITMAN" == "True" ]]; then
     cd repository
