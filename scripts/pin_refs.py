@@ -5,7 +5,7 @@
 # even when somebody pushes in the middle of it.
 #
 # Usage: pin_refs.py <variant> <output file>
-# Output: one "<package> <sha>" line per package whose ref is a branch.
+# Output: one "<package> <sha>" line per package whose ref is a branch and could be resolved.
 
 import os
 import subprocess
@@ -45,7 +45,7 @@ def resolve(item):
             return name, None, None
         if attempt < ATTEMPTS:
             time.sleep(5 * 2 ** (attempt - 1))
-    return name, None, res.stderr.strip()
+    return name, None, " ".join(res.stderr.split())
 
 def main():
     if len(sys.argv) != 3:
@@ -57,11 +57,11 @@ def main():
     with ThreadPoolExecutor(max_workers=16) as pool:
         results = sorted(pool.map(resolve, pkgs.items()))
 
-    failed = [(name, err) for name, _, err in results if err is not None]
-    for name, err in failed:
-        print(f"{sys.argv[0]}: could not resolve '{name}': {err}")
-    if failed:
-        sys.exit(1)
+    # left unpinned, the clones and the merge fall back to the branch head, as before pinning;
+    # failing here would stop the whole pipeline over a repository it may not even build
+    for name, _, err in results:
+        if err is not None:
+            print(f"::warning::{sys.argv[0]}: could not resolve '{name}', using its branch head: {err}")
 
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     with open(out_path, "w") as f:

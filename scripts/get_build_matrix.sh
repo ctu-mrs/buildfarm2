@@ -17,6 +17,7 @@ REPO_PATH=${MY_PATH}/..
 LIST=$1
 VARIANT=$2
 GROUPED=$3
+PINNED_REFS=$4 # optional, from scripts/pin_refs.py
 
 ## | ----------------------------  ---------------------------- |
 
@@ -59,7 +60,7 @@ echo "$REPOS" | while IFS= read -r REPO; do
   echo "$0: Cloning '$REPO' from '$URL --branch $BRANCH' into '$PACKAGE'" >> /tmp/log.txt 2>&1
 
   # retried: GitHub outages failed this with "SSL connection timeout" and "The requested URL returned error: 503"
-  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH $WORKSPACE/$PACKAGE $PACKAGE >> /tmp/log.txt 2>&1
+  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH $WORKSPACE/$PACKAGE $PACKAGE $PINNED_REFS >> /tmp/log.txt 2>&1
 
 done
 
