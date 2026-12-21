@@ -11,11 +11,14 @@ export REPO_PATH=$MY_PATH/..
 export ARCH=$(dpkg-architecture -qDEB_HOST_ARCH)
 export LOCATION=/tmp/git
 
-python3 - << 'PYEOF'
+# || exit: the ERR trap would print the whole script below as the failed command
+python3 - << 'PYEOF' || exit $?
 import os, sys, subprocess, yaml
 from concurrent.futures import ThreadPoolExecutor
 
 REPO_PATH = os.environ.get("REPO_PATH", ".")
+sys.path.insert(0, os.path.join(REPO_PATH, "scripts", "helpers"))
+from ls_remote import ls_remote_heads
 PUSH_TOKEN = os.environ.get("PUSH_TOKEN", "")
 LOCATION = os.environ.get("LOCATION", "/tmp/git")
 ARCH = os.environ.get("ARCH", "amd64")
@@ -59,14 +62,11 @@ def check_branch_status(pkg):
     rel = pkg["release_branch"]
     test = pkg["testing_branch"]
 
-    cmd = ["git", "ls-remote", "--heads", auth_url, rel, test]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    shas = {}
-    for line in res.stdout.strip().split("\n"):
-        if "\t" in line:
-            sha, ref = line.split("\t")
-            branch = ref.replace("refs/heads/", "")
-            shas[branch] = sha
+    shas, error = ls_remote_heads(auth_url, rel, test, secret=PUSH_TOKEN)
+    if error is not None:
+        # used to read as "nothing to merge" and silently held the package back
+        print(f"::error::[fast_merge_push] {pkg['name']}: could not read its branches: {error}")
+        return pkg, False, None, None, error
 
     rel_sha = shas.get(rel)
     head_sha = shas.get(test)
@@ -74,7 +74,7 @@ def check_branch_status(pkg):
     if test_sha != head_sha:
         print(f"[fast_merge_push] {pkg['name']}: {test} moved to {head_sha[:7]} after the pipeline started, merging the pinned {test_sha[:7]}")
     needs_merge = (test_sha is not None) and (rel_sha != test_sha)
-    return pkg, needs_merge, rel_sha, test_sha
+    return pkg, needs_merge, rel_sha, test_sha, None
 
 packages = load_packages()
 print(f"[fast_merge_push] Checking {len(packages)} repositories in parallel (arch: {ARCH})...")
@@ -82,14 +82,23 @@ print(f"[fast_merge_push] Checking {len(packages)} repositories in parallel (arc
 with ThreadPoolExecutor(max_workers=16) as pool:
     results = list(pool.map(check_branch_status, packages))
 
-to_merge = [r for r in results if r[1]]
-already_synced = len(results) - len(to_merge)
+to_merge = [r[:4] for r in results if r[1]]
+failed = [r[0]["name"] for r in results if r[4] is not None]
+already_synced = len(results) - len(to_merge) - len(failed)
 
 print(f"[fast_merge_push] {already_synced}/{len(results)} repositories already up-to-date.")
 
-if not to_merge:
-    print("[fast_merge_push] All repositories are up-to-date! No merges or pushes needed.")
+def finish():
+    # the others are merged first, then the run fails so the unread ones get noticed
+    if failed:
+        print(f"::error::[fast_merge_push] Could not check {len(failed)} repositories, they were not merged: {', '.join(failed)}")
+        sys.exit(1)
     sys.exit(0)
+
+if not to_merge:
+    if not failed:
+        print("[fast_merge_push] All repositories are up-to-date! No merges or pushes needed.")
+    finish()
 
 print(f"[fast_merge_push] {len(to_merge)} repositories need merging:")
 for p, _, rel_sha, test_sha in to_merge:
@@ -135,4 +144,5 @@ for p, _, rel_sha, test_sha in to_merge:
         subprocess.run(["git", "-C", pkg_dir, "push", "origin", rel], check=True)
 
 print("\n[fast_merge_push] All merges completed successfully!")
+finish()
 PYEOF

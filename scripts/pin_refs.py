@@ -8,15 +8,15 @@
 # Output: one "<package> <sha>" line per package whose ref is a branch and could be resolved.
 
 import os
-import subprocess
 import sys
-import time
 import yaml
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "helpers"))
+from ls_remote import ls_remote_heads
+
 REPO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LISTS = ["mrs.yaml", "thirdparty.yaml", "nonbloom.yaml"]
-ATTEMPTS = 4
 
 def load_packages(variant):
     pkgs = {}
@@ -34,18 +34,9 @@ def load_packages(variant):
 
 def resolve(item):
     name, (url, ref) = item
-    for attempt in range(1, ATTEMPTS + 1):
-        res = subprocess.run(["git", "ls-remote", "--heads", url, ref], capture_output=True, text=True)
-        if res.returncode == 0:
-            for line in res.stdout.splitlines():
-                sha, full_ref = line.split("\t")
-                if full_ref == f"refs/heads/{ref}":
-                    return name, sha, None
-            # not a branch (a tag does not move) or the branch does not exist, the clone decides
-            return name, None, None
-        if attempt < ATTEMPTS:
-            time.sleep(5 * 2 ** (attempt - 1))
-    return name, None, " ".join(res.stderr.split())
+    shas, error = ls_remote_heads(url, ref)
+    # a missing sha means not a branch (a tag does not move) or no such branch, the clone decides
+    return name, (shas or {}).get(ref), error
 
 def main():
     if len(sys.argv) != 3:
