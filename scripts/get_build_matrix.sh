@@ -3,7 +3,8 @@
 set -e
 
 trap 'last_command=$current_command; current_command=$BASH_COMMAND' DEBUG
-trap 'echo "$0: \"${last_command}\" command failed with exit code $?, log:" && cat /tmp/log.txt' ERR
+# to stderr: the workflow captures stdout as the build matrix, so a failure printed there is never shown
+trap 'echo "$0: \"${last_command}\" command failed with exit code $?, log:" >&2 && cat /tmp/log.txt >&2' ERR
 
 # get the path to this script
 MY_PATH=`dirname "$0"`
@@ -57,7 +58,8 @@ echo "$REPOS" | while IFS= read -r REPO; do
 
   echo "$0: Cloning '$REPO' from '$URL --branch $BRANCH' into '$PACKAGE'" >> /tmp/log.txt 2>&1
 
-  git clone $URL --recurse-submodules --shallow-submodules --depth 1 --branch $BRANCH $PACKAGE >> /tmp/log.txt 2>&1
+  # retried: GitHub outages failed this with "SSL connection timeout" and "The requested URL returned error: 503"
+  $REPO_PATH/scripts/helpers/clone.sh $URL $BRANCH $WORKSPACE/$PACKAGE $PACKAGE >> /tmp/log.txt 2>&1
 
 done
 
