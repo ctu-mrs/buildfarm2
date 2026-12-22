@@ -60,7 +60,7 @@ px4_firmware:
   generate_docker_image: false
   nix: false
   git_refs:
-    unstable: 1.17.0-dev
+    unstable: 1.18.0-dev
     testing: 1.17.0-dev
     stable: 1.17.0-dev
 
