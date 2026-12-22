@@ -166,7 +166,7 @@ jobs:
       # only the ros_build pipeline keeps a builder image, nonbloom does not
       - name: Update the builder image
         if: contains(inputs.build_script, 'ros_build') && !inputs.is_last_group
-        run: ./scripts/ros_build/update_builder.sh ${{env.ARTIFACTS_FOLDER}} ${{env.BASE_IMAGE}} ${{env.BUILDER_IMAGE}}
+        run: ./scripts/ros_build/update_builder.sh ${{env.ARTIFACTS_FOLDER}} ${{env.BUILDER_IMAGE}}
       - name: Upload merged artifacts
         uses: actions/upload-artifact@v7
         with:

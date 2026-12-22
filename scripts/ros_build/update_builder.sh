@@ -16,15 +16,13 @@ source $REPO_PATH/ci_scripts/helpers/retry.sh
 
 # INPUTS
 DEBS_FOLDER=$1
-BASE_IMAGE=$2 # unused since the image is no longer squashed onto the base, kept for the callers
-DOCKER_IMAGE=$3
+DOCKER_IMAGE=$2
 
 [ -z $RUN_LOCALLY ] && RUN_LOCALLY=false
 
 # default for testing
 
 [ -z $DEBS_FOLDER ] && DEBS_FOLDER=/tmp/debs
-[ -z $BASE_IMAGE ] && BASE_IMAGE=ctumrs/ros_jazzy:latest
 [ -z $DOCKER_IMAGE ] && DOCKER_IMAGE=jazzy_builder
 
 ## | ----------------------------  ---------------------------- |
