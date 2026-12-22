@@ -61,8 +61,8 @@ px4_firmware:
   nix: false
   git_refs:
     unstable: 1.18.0-dev
-    testing: 1.17.0-dev
-    stable: 1.17.0-dev
+    testing: 1.18.0-dev
+    stable: 1.18.0-dev
 
 mrs_libcamera:
   architecture: [amd64, arm64]
