@@ -94,6 +94,14 @@ jobs:
       - id: build
         run: |
           ./scripts/ros_test/run_test.sh ${{env.APP_LIST}} ${{env.VARIANT}} "${{matrix.job}}" ${{env.BUILDER_IMAGE}} ${{env.ARTIFACTS_FOLDER}}
+      - name: Save the test logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test_logs_${{matrix.job}}
+          path: /tmp/workspace/test_logs
+          retention-days: 14
+          if-no-files-found: ignore
 
   delete_builder:
     needs: test-job

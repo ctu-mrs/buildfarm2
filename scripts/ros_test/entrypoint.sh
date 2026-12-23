@@ -76,4 +76,11 @@ colcon test-result --all --verbose || FAILED=1
 
 echo "$0: tests finished"
 
+# the node logs go away with the container: keep them and colcon's test logs in the mounted workspace for the workflow to upload
+if [[ "$FAILED" -ne 0 ]]; then
+  mkdir -p $WORKSPACE/test_logs
+  cp -r ~/.ros/log $WORKSPACE/test_logs/ros || echo "$0: no ROS logs to keep"
+  cp -rL $WORKSPACE/log/latest_test $WORKSPACE/test_logs/colcon || echo "$0: no colcon test logs to keep"
+fi
+
 exit $FAILED
