@@ -80,6 +80,8 @@ echo "$0: tests finished"
 if [[ "$FAILED" -ne 0 ]]; then
   mkdir -p $WORKSPACE/test_logs
   cp -r ~/.ros/log $WORKSPACE/test_logs/ros || echo "$0: no ROS logs to keep"
+  # the "latest" links point into /root, which the upload on the runner cannot read
+  find $WORKSPACE/test_logs -type l -delete
   cp -rL $WORKSPACE/log/latest_test $WORKSPACE/test_logs/colcon || echo "$0: no colcon test logs to keep"
 fi
 
