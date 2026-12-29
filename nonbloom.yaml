@@ -64,17 +64,6 @@ px4_firmware:
     testing: 1.17.0-dev
     stable: 1.17.0-dev
 
-mrs_libcamera:
-  architecture: [amd64, arm64]
-  source: https://github.com/ctu-mrs/mrs_libcamera
-  gitman: false
-  generate_docker_image: false
-  nix: false
-  git_refs:
-    unstable: ros2
-    testing: ros2_release_candidate
-    stable: ros2_release
-
 mrs_uav_bluetooth_nonbloom:
   architecture: [amd64, arm64]
   source: https://github.com/ctu-mrs/mrs_uav_bluetooth
