@@ -704,6 +704,21 @@ mrs_robofly_core:
     enabled: false
     full_test_coverage: false
 
+mrs_libcamera:
+  architecture: [amd64, arm64]
+  source: https://github.com/ctu-mrs/mrs_libcamera
+  gitman: false
+  git_refs:
+    unstable: ros2
+    testing: ros2_release_candidate
+    stable: ros2_release
+  generate_apt_package: true
+  generate_docker_image: false
+  nix: false
+  ros_test:
+    enabled: false
+    full_test_coverage: false
+
 mrs_libcamera_driver:
   architecture: [amd64, arm64]
   source: https://github.com/ctu-mrs/mrs_libcamera_driver
